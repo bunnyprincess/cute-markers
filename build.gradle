@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    maven {
+        url = 'https://repo.runelite.net'
+        content { includeGroupByRegex('net\\.runelite.*') }
+    }
+    mavenCentral()
+}
+
+def runeLiteVersion = 'latest.release'
+dependencies {
+    compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+    testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+    testImplementation group: 'net.runelite', name: 'jshell', version: runeLiteVersion
+}
+
+group = 'com.cutemarkers'
+version = '1.1.0'
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.cutemarkers.CuteMarkersDev'
+    jvmArgs '-ea'
+    args '--developer-mode'
+}
+
+tasks.register('markerChecks', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.cutemarkers.MarkerChecks'
+    jvmArgs '-ea', '-Djava.awt.headless=true'
+}
+check.dependsOn markerChecks
