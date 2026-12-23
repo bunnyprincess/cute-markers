@@ -1,6 +1,6 @@
 # Cute Markers
 
-A RuneLite plugin by **littlebunny**. Paint an OSRS tile with a pixel stamp, a patterned border, or both. A mint dashed border and a pink heart are selected to start.
+A RuneLite plugin by **littlebunny**. Paint OSRS tiles with a cute pixel stamp,  patterned borders, or both ^-^. The default is a mint dashed border and a pink heart.
 
 ![Five stamps with filled and outline variants, five borders and four sizes](preview.png)
 
